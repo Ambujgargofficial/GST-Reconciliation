@@ -552,31 +552,25 @@
                 );
             }
 
-            // Main Application Return
+            // Main Application Return - 100% Original styling from Prompt 1 restored!
             return (
                 <div className="min-h-screen bg-slate-50 font-sans text-slate-800 animate-fade-in">
-                    <div className="bg-indigo-900 text-white shadow-md border-b border-indigo-800">
+                    <div className="bg-indigo-700 text-white shadow-md">
                         <div className="max-w-[98%] mx-auto px-4 py-4 flex justify-between items-center">
                             <div className="flex items-center space-x-3">
-                                <div className="p-2 bg-indigo-800 rounded-lg">
-                                    <FileText className="w-6 h-6 text-indigo-300" />
-                                </div>
+                                <FileText className="w-8 h-8 text-indigo-200" />
                                 <div>
-                                    <h1 className="text-xl font-bold tracking-tight">GST Reconciliation Pro</h1>
-                                    <p className="text-indigo-300 text-xs font-medium mt-0.5">
-                                        Dynamic Drilling & Error Tracking 
-                                        <span className="text-indigo-400/50 mx-2">|</span> 
-                                        <span className="text-indigo-200 tracking-wide">Developed by Ambuj Garg</span>
-                                    </p>
+                                    <h1 className="text-2xl font-bold tracking-tight">GST Reconciliation Pro</h1>
+                                    <p className="text-indigo-200 text-sm">Dynamic Drilling & Error Tracking | <span className="text-white font-semibold tracking-wide">Developed by Ambuj Garg</span></p>
                                 </div>
                             </div>
-                            <div className="flex gap-3">
+                            <div className="flex gap-2">
                                 {recoResults && (
-                                    <button onClick={handleClearData} className="flex items-center bg-rose-500 hover:bg-rose-600 text-white px-4 py-2 rounded-lg font-bold shadow-sm transition-colors text-xs tracking-wide">
+                                    <button onClick={handleClearData} className="flex items-center bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-bold shadow-sm transition-colors text-sm">
                                         <Trash2 className="w-4 h-4 mr-2" /> Reset Data
                                     </button>
                                 )}
-                                <button onClick={() => setIsAuthenticated(false)} className="flex items-center bg-slate-800 hover:bg-slate-950 border border-slate-700 text-slate-300 hover:text-white px-4 py-2 rounded-lg font-bold shadow-sm transition-all text-xs tracking-wide">
+                                <button onClick={() => setIsAuthenticated(false)} className="flex items-center bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-lg font-bold shadow-sm transition-colors text-sm">
                                     <Lock className="w-4 h-4 mr-2" /> Lock App
                                 </button>
                             </div>
@@ -585,42 +579,42 @@
 
                     <div className="w-full px-4 md:px-6 py-6 max-w-[100%] mx-auto">
                         
-                        <div className="flex flex-wrap gap-2 bg-slate-200/70 p-1.5 rounded-xl mb-6 w-full max-w-5xl border border-slate-200">
-                            <button onClick={() => setActiveTab('input')} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all flex items-center justify-center ${activeTab === 'input' ? 'bg-white shadow-sm text-indigo-700 ring-1 ring-slate-200' : 'text-slate-600 hover:bg-slate-300/50'}`}>
+                        <div className="flex flex-wrap gap-2 bg-slate-200 p-1 rounded-lg mb-6 w-full max-w-5xl">
+                            <button onClick={() => setActiveTab('input')} className={`flex-1 py-2 px-4 rounded-md text-sm font-bold transition-colors flex items-center justify-center ${activeTab === 'input' ? 'bg-white shadow-sm text-indigo-700' : 'text-slate-600 hover:bg-slate-300'}`}>
                                 Paste Data
                             </button>
-                            <button onClick={() => setActiveTab('drilldown')} disabled={!recoResults} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all flex items-center justify-center ${activeTab === 'drilldown' ? 'bg-white shadow-sm text-indigo-700 ring-1 ring-slate-200' : 'text-slate-600 hover:bg-slate-300/50 disabled:opacity-40 disabled:hover:bg-transparent'}`}>
-                                <Search className="w-4 h-4 mr-2" /> Drill Down 
+                            <button onClick={() => setActiveTab('drilldown')} disabled={!recoResults} className={`flex-1 py-2 px-4 rounded-md text-sm font-bold transition-colors flex items-center justify-center ${activeTab === 'drilldown' ? 'bg-white shadow-sm text-indigo-700' : 'text-slate-600 hover:bg-slate-300 disabled:opacity-50'}`}>
+                                <Search className="w-4 h-4 mr-2" /> Drill Down (Analysis)
                             </button>
-                            <button onClick={() => setActiveTab('summary')} disabled={!recoResults} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all flex items-center justify-center ${activeTab === 'summary' ? 'bg-white shadow-sm text-indigo-700 ring-1 ring-slate-200' : 'text-slate-600 hover:bg-slate-300/50 disabled:opacity-40 disabled:hover:bg-transparent'}`}>
-                                <LayoutDashboard className="w-4 h-4 mr-2" /> Summary
+                            <button onClick={() => setActiveTab('summary')} disabled={!recoResults} className={`flex-1 py-2 px-4 rounded-md text-sm font-bold transition-colors flex items-center justify-center ${activeTab === 'summary' ? 'bg-white shadow-sm text-indigo-700' : 'text-slate-600 hover:bg-slate-300 disabled:opacity-50'}`}>
+                                <LayoutDashboard className="w-4 h-4 mr-2" /> Reco Summary
                             </button>
-                            <button onClick={() => setActiveTab('reco')} disabled={!recoResults} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all flex items-center justify-center ${activeTab === 'reco' ? 'bg-white shadow-sm text-indigo-700 ring-1 ring-slate-200' : 'text-slate-600 hover:bg-slate-300/50 disabled:opacity-40 disabled:hover:bg-transparent'}`}>
+                            <button onClick={() => setActiveTab('reco')} disabled={!recoResults} className={`flex-1 py-2 px-4 rounded-md text-sm font-bold transition-colors flex items-center justify-center ${activeTab === 'reco' ? 'bg-white shadow-sm text-indigo-700' : 'text-slate-600 hover:bg-slate-300 disabled:opacity-50'}`}>
                                 <Table className="w-4 h-4 mr-2" /> Raw Data
                             </button>
                         </div>
 
                         {activeTab === 'input' && (
-                            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 max-w-7xl mx-auto">
+                            <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 max-w-7xl mx-auto">
                                 {errorMsg && (
-                                    <div className="mb-6 p-4 bg-orange-50 text-orange-800 border border-orange-200 rounded-xl flex items-center font-semibold text-sm">
+                                    <div className="mb-6 p-4 bg-orange-50 text-orange-800 border border-orange-200 rounded-lg flex items-center font-semibold">
                                         <AlertTriangle className="w-5 h-5 mr-3 flex-shrink-0" /> {errorMsg}
                                     </div>
                                 )}
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                    <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/50">
-                                        <label className="block text-sm font-bold text-slate-800 mb-3">1. As per Our Records (Books)</label>
+                                    <div className="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                                        <label className="block text-sm font-bold text-slate-700 mb-3">1. As per Our Records (Books)</label>
                                         <textarea
-                                            className="w-full h-[400px] p-4 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none font-mono text-xs whitespace-pre overflow-auto bg-white shadow-inner"
+                                            className="w-full h-[400px] p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-xs whitespace-pre overflow-auto bg-white"
                                             placeholder="Paste columns: Doc Type, GSTIN, Name, Invoice No, Date, Taxable..."
                                             value={prDataText}
                                             onChange={(e) => setPrDataText(e.target.value)}
                                         />
                                     </div>
-                                    <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/50">
-                                        <label className="block text-sm font-bold text-slate-800 mb-3">2. From Govt Portal (2A/2B)</label>
+                                    <div className="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                                        <label className="block text-sm font-bold text-slate-700 mb-3">2. From Govt Portal (2A/2B)</label>
                                         <textarea
-                                            className="w-full h-[400px] p-4 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none font-mono text-xs whitespace-pre overflow-auto bg-white shadow-inner"
+                                            className="w-full h-[400px] p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-xs whitespace-pre overflow-auto bg-white"
                                             placeholder="Paste GSTR portal download columns here..."
                                             value={gstrDataText}
                                             onChange={(e) => setGstrDataText(e.target.value)}
@@ -628,23 +622,23 @@
                                     </div>
                                 </div>
                                 <div className="mt-8 flex justify-center">
-                                    <button onClick={startReconciliation} disabled={isProcessing} className="inline-flex items-center px-8 py-3 bg-indigo-900 hover:bg-indigo-800 text-white font-bold rounded-xl shadow-lg transition-all transform hover:-translate-y-1 disabled:opacity-70 disabled:hover:translate-y-0 text-sm tracking-wide">
-                                        {isProcessing ? <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> Processing Data...</> : <><Sparkles className="w-5 h-5 mr-2" /> Start Reconciliation</>}
+                                    <button onClick={startReconciliation} disabled={isProcessing} className="inline-flex items-center px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg shadow-md transition-transform transform hover:scale-105 disabled:opacity-70">
+                                        {isProcessing ? <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> Processing...</> : <><Sparkles className="w-5 h-5 mr-2" /> Start Reconciliation</>}
                                     </button>
                                 </div>
                             </div>
                         )}
 
                         {activeTab === 'drilldown' && recoResults && (
-                            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 h-[85vh] flex flex-col overflow-hidden">
+                            <div className="bg-white rounded-xl shadow-sm border border-slate-200 h-[85vh] flex flex-col overflow-hidden">
                                 
-                                <div className="bg-slate-50 border-b border-slate-200 p-4 flex flex-col md:flex-row gap-4 items-center justify-between z-20">
-                                    <div className="flex flex-col sm:flex-row gap-4 flex-1 w-full max-w-4xl">
+                                <div className="bg-indigo-50 border-b border-indigo-200 p-4 flex flex-col md:flex-row gap-4 items-center justify-between z-20">
+                                    <div className="flex flex-col sm:flex-row gap-3 flex-1 w-full max-w-4xl">
                                         <div className="flex-1">
-                                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 block">GSTIN Filter</label>
+                                            <label className="text-[10px] font-bold text-indigo-800 uppercase mb-1 block">GSTIN Filter</label>
                                             <input
                                                 list="gstin-options"
-                                                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow bg-white"
+                                                className="w-full px-3 py-2 text-sm rounded border border-indigo-200 outline-none focus:ring-2 focus:ring-indigo-500"
                                                 placeholder="Type GSTIN..."
                                                 value={searchGst}
                                                 onChange={(e) => {
@@ -660,10 +654,10 @@
                                         </div>
                                         
                                         <div className="flex-1">
-                                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 block">Party Name Filter</label>
+                                            <label className="text-[10px] font-bold text-indigo-800 uppercase mb-1 block">Party Name Filter</label>
                                             <input
                                                 list="name-options"
-                                                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow bg-white"
+                                                className="w-full px-3 py-2 text-sm rounded border border-indigo-200 outline-none focus:ring-2 focus:ring-indigo-500"
                                                 placeholder="Type Name..."
                                                 value={searchName}
                                                 onChange={(e) => {
@@ -679,11 +673,11 @@
                                         </div>
 
                                         <div className="flex-1">
-                                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 block">Master Status Filter</label>
+                                            <label className="text-[10px] font-bold text-indigo-800 uppercase mb-1 block">Master Status Filter</label>
                                             <select
                                                 value={drillDownFilter}
                                                 onChange={(e) => { setDrillDownFilter(e.target.value); setSelectedDrillDownSupplier(null); }}
-                                                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow bg-white font-semibold text-slate-700"
+                                                className="w-full border border-indigo-200 rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-semibold"
                                             >
                                                 <option value="All">All Records</option>
                                                 <option value="All Mismatches">All Mismatches (Issues)</option>
@@ -697,29 +691,29 @@
                                     </div>
 
                                     <div className="flex gap-2 items-end">
-                                        <button onClick={() => { setSearchGst(''); setSearchName(''); setDrillDownFilter('All Mismatches'); setSelectedDrillDownSupplier(null); }} className="text-xs font-bold text-slate-600 bg-white border border-slate-300 px-4 py-2 rounded-lg shadow-sm hover:bg-slate-50 transition-colors">
-                                            <XCircle className="w-3 h-3 inline mr-1" /> Clear
+                                        <button onClick={() => { setSearchGst(''); setSearchName(''); setDrillDownFilter('All Mismatches'); setSelectedDrillDownSupplier(null); }} className="text-xs font-bold text-slate-500 bg-slate-200 px-3 py-2 rounded hover:bg-slate-300">
+                                            <XCircle className="w-3 h-3 inline mr-1" /> Reset
                                         </button>
-                                        <button onClick={exportDrillDownReport} className="text-xs font-bold text-white bg-indigo-900 border border-indigo-800 px-4 py-2 rounded-lg shadow-sm hover:bg-indigo-800 transition-colors">
+                                        <button onClick={exportDrillDownReport} className="text-xs font-bold text-white bg-indigo-600 px-4 py-2 rounded shadow-sm hover:bg-indigo-700">
                                             <Download className="w-3 h-3 inline mr-1" /> Export View
                                         </button>
                                     </div>
                                 </div>
 
                                 <div className="flex flex-1 overflow-hidden">
-                                    <div className="w-1/3 border-r border-slate-200 flex flex-col bg-slate-50/50">
-                                        <div className="p-3 bg-white text-slate-800 font-bold text-xs uppercase tracking-wider border-b border-slate-200">Filtered Parties</div>
-                                        <div className="overflow-y-auto flex-1 p-3 space-y-2">
-                                            <div onClick={() => setSelectedDrillDownSupplier(null)} className={`p-3 rounded-xl border cursor-pointer text-center font-bold text-xs transition-all ${!selectedDrillDownSupplier ? 'bg-indigo-900 text-white shadow-md border-indigo-800' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-300'}`}>
+                                    <div className="w-1/3 border-r border-slate-200 flex flex-col bg-slate-50">
+                                        <div className="p-3 bg-slate-200 text-slate-700 font-bold text-sm border-b border-slate-300">Filtered Parties</div>
+                                        <div className="overflow-y-auto flex-1 p-2 space-y-2">
+                                            <div onClick={() => setSelectedDrillDownSupplier(null)} className={`p-2 rounded border cursor-pointer text-center font-bold text-xs ${!selectedDrillDownSupplier ? 'bg-indigo-600 text-white shadow-md' : 'bg-white border-slate-300 text-slate-600'}`}>
                                                 VIEW COMBINED RECORDS
                                             </div>
                                             {filteredSuppliersForDrillDown.map((sup, idx) => (
-                                                <div key={idx} onClick={() => setSelectedDrillDownSupplier(sup.gstin)} className={`p-3 rounded-xl border cursor-pointer transition-all ${selectedDrillDownSupplier === sup.gstin ? 'ring-2 ring-indigo-500 bg-white shadow-sm border-transparent' : 'bg-white border-slate-200 hover:border-indigo-300 hover:shadow-sm'}`}>
-                                                    <div className="font-mono text-xs font-bold text-slate-800">{sup.gstin}</div>
-                                                    <div className="text-[11px] text-slate-500 truncate mt-0.5">{sup.name}</div>
-                                                    <div className="flex justify-between text-[10px] font-bold mt-2 pt-2 border-t border-slate-100">
-                                                        <span className="text-rose-500 bg-rose-50 px-1.5 py-0.5 rounded">Errors: {sup.cases['Difference'] + sup.cases['Document not available in our records'] + sup.cases['Document not available on Govt Portal']}</span>
-                                                        <span className="text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">Diff: ₹{formatAmt(sup.totalDiffVal)}</span>
+                                                <div key={idx} onClick={() => setSelectedDrillDownSupplier(sup.gstin)} className={`p-2 rounded border cursor-pointer transition-all ${selectedDrillDownSupplier === sup.gstin ? 'ring-2 ring-indigo-500 bg-white shadow-sm' : 'bg-white border-slate-200'}`}>
+                                                    <div className="font-mono text-[11px] font-bold text-slate-800">{sup.gstin}</div>
+                                                    <div className="text-[10px] text-slate-500 truncate">{sup.name}</div>
+                                                    <div className="flex justify-between text-[10px] font-bold mt-1">
+                                                        <span className="text-red-500">Errors: {sup.cases['Difference'] + sup.cases['Document not available in our records'] + sup.cases['Document not available on Govt Portal']}</span>
+                                                        <span className="text-indigo-600">Diff: ₹{formatAmt(sup.totalDiffVal)}</span>
                                                     </div>
                                                 </div>
                                             ))}
@@ -728,39 +722,39 @@
 
                                     <div className="w-2/3 flex flex-col bg-white">
                                         {/* DYNAMIC SUMMARY BOX */}
-                                        <div className="p-3.5 bg-slate-900 text-white flex flex-wrap gap-5 items-center justify-around text-xs font-medium tracking-wide">
-                                            <div className="flex items-center gap-1.5"><span className="text-slate-400">TOTAL:</span> <span className="font-bold">{drillDownSummaryStats.total}</span></div>
-                                            <div className="flex items-center gap-1.5 text-emerald-400"><CheckCircle2 className="w-3.5 h-3.5" /> <span className="text-slate-300 text-[10px] uppercase">Matched:</span> <span className="font-bold">{drillDownSummaryStats.matched}</span></div>
-                                            <div className="flex items-center gap-1.5 text-amber-400"><AlertCircle className="w-3.5 h-3.5" /> <span className="text-slate-300 text-[10px] uppercase">Minor:</span> <span className="font-bold">{drillDownSummaryStats.minor}</span></div>
-                                            <div className="flex items-center gap-1.5 text-orange-400"><AlertCircle className="w-3.5 h-3.5" /> <span className="text-slate-300 text-[10px] uppercase">Major:</span> <span className="font-bold">{drillDownSummaryStats.major}</span></div>
-                                            <div className="flex items-center gap-1.5 text-rose-400"><FileX2 className="w-3.5 h-3.5" /> <span className="text-slate-300 text-[10px] uppercase">Missing:</span> <span className="font-bold">{drillDownSummaryStats.missPR + drillDownSummaryStats.missPortal}</span></div>
+                                        <div className="p-3 bg-slate-800 text-white flex flex-wrap gap-4 items-center justify-around text-[11px] font-bold">
+                                            <div className="flex items-center gap-1"><span className="text-slate-400">TOTAL:</span> {drillDownSummaryStats.total}</div>
+                                            <div className="flex items-center gap-1 text-emerald-400"><CheckCircle2 className="w-3 h-3" /> MATCHED: {drillDownSummaryStats.matched}</div>
+                                            <div className="flex items-center gap-1 text-yellow-400"><AlertCircle className="w-3 h-3" /> MINOR: {drillDownSummaryStats.minor}</div>
+                                            <div className="flex items-center gap-1 text-orange-400"><AlertCircle className="w-3 h-3" /> MAJOR: {drillDownSummaryStats.major}</div>
+                                            <div className="flex items-center gap-1 text-red-400"><FileX2 className="w-3 h-3" /> MISSING: {drillDownSummaryStats.missPR + drillDownSummaryStats.missPortal}</div>
                                         </div>
 
-                                        <div className="flex-1 overflow-auto bg-slate-50/30">
-                                            <table className="w-full text-left border-collapse text-xs">
-                                                <thead className="bg-white sticky top-0 shadow-sm z-10">
+                                        <div className="flex-1 overflow-auto bg-slate-50">
+                                            <table className="w-full text-left border-collapse text-[10px]">
+                                                <thead className="bg-slate-200 sticky top-0 shadow-sm z-10">
                                                     <tr>
-                                                        <th className="p-3 border-b border-r border-slate-200 font-bold text-slate-700">GSTIN</th>
-                                                        <th className="p-3 border-b border-r border-slate-200 font-bold text-slate-700">Invoice No</th>
-                                                        <th className="p-3 border-b border-r border-slate-200 bg-slate-50 font-bold text-slate-700">PR Taxable</th>
-                                                        <th className="p-3 border-b border-r border-slate-200 bg-slate-50 font-bold text-slate-700">2A Taxable</th>
-                                                        <th className="p-3 border-b border-r border-slate-200 text-right font-bold text-slate-700">Net Diff</th>
-                                                        <th className="p-3 border-b border-slate-200 font-bold text-slate-700">Status Remark</th>
+                                                        <th className="p-2 border-b border-r border-slate-300">GSTIN</th>
+                                                        <th className="p-2 border-b border-r border-slate-300">Invoice No</th>
+                                                        <th className="p-2 border-b border-r border-slate-300 bg-indigo-50/50">PR Taxable</th>
+                                                        <th className="p-2 border-b border-r border-slate-300 bg-blue-50/50">2A Taxable</th>
+                                                        <th className="p-2 border-b border-r border-slate-300 text-right">Net Diff</th>
+                                                        <th className="p-2 border-b border-slate-300">Status Remark</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody className="divide-y divide-slate-100">
+                                                <tbody className="divide-y divide-slate-200">
                                                     {displayedDrillDownData.length === 0 ? (
                                                         <tr><td colSpan="6" className="p-10 text-center text-slate-500 italic text-sm">No records match your filters.</td></tr>
                                                     ) : (
                                                         displayedDrillDownData.map((inv, idx) => (
-                                                            <tr key={idx} className="hover:bg-slate-50/80 bg-white transition-colors">
-                                                                <td className="p-3 border-r border-slate-100 font-mono text-[11px] text-slate-500">{inv.gstin}</td>
-                                                                <td className="p-3 border-r border-slate-100 font-semibold text-slate-800">{inv.pr?.invNo || inv.gstr?.invNo}</td>
-                                                                <td className="p-3 border-r border-slate-100 text-right text-slate-700 bg-slate-50/30">{formatAmt(inv.pr?.taxable)}</td>
-                                                                <td className="p-3 border-r border-slate-100 text-right text-slate-700 bg-slate-50/30">{formatAmt(inv.gstr?.taxable)}</td>
-                                                                <td className={`p-3 border-r border-slate-100 text-right font-bold ${Math.abs(inv.totalDiff) > TOLERANCE ? 'text-rose-600' : 'text-emerald-600'}`}>{formatAmt(inv.totalDiff)}</td>
-                                                                <td className="p-3">
-                                                                    <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${inv.status === 'Matched' ? 'bg-emerald-100/50 text-emerald-700 border border-emerald-200' : 'bg-rose-100/50 text-rose-700 border border-rose-200'}`}>
+                                                            <tr key={idx} className="hover:bg-indigo-50 bg-white">
+                                                                <td className="p-2 border-r border-slate-100 font-mono text-slate-500">{inv.gstin}</td>
+                                                                <td className="p-2 border-r border-slate-100 font-bold">{inv.pr?.invNo || inv.gstr?.invNo}</td>
+                                                                <td className="p-2 border-r border-slate-100 text-right bg-indigo-50/30">{formatAmt(inv.pr?.taxable)}</td>
+                                                                <td className="p-2 border-r border-slate-100 text-right bg-blue-50/30">{formatAmt(inv.gstr?.taxable)}</td>
+                                                                <td className={`p-2 border-r border-slate-100 text-right font-bold ${Math.abs(inv.totalDiff) > TOLERANCE ? 'text-red-600' : 'text-emerald-600'}`}>{formatAmt(inv.totalDiff)}</td>
+                                                                <td className="p-2">
+                                                                    <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase ${inv.status === 'Matched' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>
                                                                         {inv.status}
                                                                     </span>
                                                                 </td>
@@ -776,82 +770,70 @@
                         )}
 
                         {activeTab === 'summary' && recoResults && (
-                            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 flex flex-col h-[85vh] overflow-auto">
-                                <div className="flex justify-between items-center mb-8 pb-4 border-b border-slate-200">
-                                    <h2 className="text-2xl font-bold text-slate-800 tracking-tight">Final Reconciliation Summary</h2>
-                                    <button onClick={exportSummary} className="bg-indigo-900 text-white px-5 py-2.5 rounded-lg font-bold shadow-sm hover:bg-indigo-800 transition-colors text-sm flex items-center">
-                                        <Download className="w-4 h-4 mr-2"/> Download CSV
-                                    </button>
+                            <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col h-[85vh] overflow-auto">
+                                <div className="flex justify-between items-center mb-6">
+                                    <h2 className="text-xl font-bold text-slate-800">Final Reconciliation Summary</h2>
+                                    <button onClick={exportSummary} className="bg-indigo-600 text-white px-4 py-2 rounded font-bold shadow hover:bg-indigo-700">Download CSV Summary</button>
                                 </div>
-                                <div className="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
-                                    <table className="w-full text-right border-collapse text-sm">
-                                        <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
-                                            <tr>
-                                                <th className="p-4 text-left font-bold tracking-wide">Particulars</th>
-                                                <th className="p-4 font-bold tracking-wide">PR Taxable</th>
-                                                <th className="p-4 font-bold tracking-wide">2A Taxable</th>
-                                                <th className="p-4 font-bold tracking-wide">Difference</th>
-                                                <th className="p-4 font-bold tracking-wide">Total Cases</th>
+                                <table className="w-full text-right border-collapse text-sm">
+                                    <thead className="bg-slate-700 text-white sticky top-0">
+                                        <tr>
+                                            <th className="p-3 border text-left">Particulars</th>
+                                            <th className="p-3 border">PR Taxable</th>
+                                            <th className="p-3 border">2A Taxable</th>
+                                            <th className="p-3 border">Difference</th>
+                                            <th className="p-3 border">Total Cases</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {statuses.map(status => (
+                                            <tr key={status} className="hover:bg-slate-50 border-b border-slate-200">
+                                                <td className="p-3 text-left font-bold text-slate-700">{status}</td>
+                                                <td className="p-3">{formatAmt(summaryStats[status].prTaxable)}</td>
+                                                <td className="p-3">{formatAmt(summaryStats[status].gstrTaxable)}</td>
+                                                <td className={`p-3 font-bold ${Math.abs(summaryStats[status].prTaxable - summaryStats[status].gstrTaxable) > 1 ? 'text-red-600' : 'text-slate-700'}`}>{formatAmt(summaryStats[status].prTaxable - summaryStats[status].gstrTaxable)}</td>
+                                                <td className="p-3">{summaryStats[status].count}</td>
                                             </tr>
-                                        </thead>
-                                        <tbody className="divide-y divide-slate-100">
-                                            {statuses.map(status => (
-                                                <tr key={status} className="hover:bg-slate-50/50 transition-colors">
-                                                    <td className="p-4 text-left font-semibold text-slate-800">{status}</td>
-                                                    <td className="p-4 text-slate-600 font-medium">{formatAmt(summaryStats[status].prTaxable)}</td>
-                                                    <td className="p-4 text-slate-600 font-medium">{formatAmt(summaryStats[status].gstrTaxable)}</td>
-                                                    <td className={`p-4 font-bold ${Math.abs(summaryStats[status].prTaxable - summaryStats[status].gstrTaxable) > 1 ? 'text-rose-600' : 'text-slate-800'}`}>{formatAmt(summaryStats[status].prTaxable - summaryStats[status].gstrTaxable)}</td>
-                                                    <td className="p-4 text-slate-800 font-bold">{summaryStats[status].count}</td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
+                                        ))}
+                                    </tbody>
+                                </table>
                             </div>
                         )}
 
                         {activeTab === 'reco' && recoResults && (
-                            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col h-[85vh] overflow-hidden">
-                                 <div className="p-5 bg-slate-50 border-b border-slate-200 flex justify-between items-center z-10">
+                            <div className="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col h-[85vh] overflow-auto">
+                                 <div className="p-4 bg-slate-100 border-b flex justify-between items-center">
                                     <h2 className="text-lg font-bold text-slate-800">Detailed Report (First {DISPLAY_LIMIT} rows)</h2>
-                                    <button onClick={exportRawReco} className="bg-emerald-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-emerald-500 shadow-sm transition-colors text-sm flex items-center">
-                                        <Download className="w-4 h-4 mr-2"/> Download All Records
-                                    </button>
+                                    <button onClick={exportRawReco} className="bg-emerald-600 text-white px-4 py-2 rounded font-bold hover:bg-emerald-700">Download All Records (CSV)</button>
                                 </div>
-                                <div className="flex-1 overflow-auto">
-                                    <table className="w-full text-left border-collapse text-xs">
-                                        <thead className="bg-white sticky top-0 shadow-sm z-10">
-                                            <tr>
-                                                <th className="p-3 border-b border-r border-slate-200 font-bold text-slate-700">GSTIN</th>
-                                                <th className="p-3 border-b border-r border-slate-200 font-bold text-slate-700">Name</th>
-                                                <th className="p-3 border-b border-r border-slate-200 font-bold text-slate-700">Invoice</th>
-                                                <th className="p-3 border-b border-r border-slate-200 font-bold text-slate-700">Date (PR)</th>
-                                                <th className="p-3 border-b border-r border-slate-200 text-right font-bold text-slate-700">PR Taxable</th>
-                                                <th className="p-3 border-b border-r border-slate-200 text-right font-bold text-slate-700">2A Taxable</th>
-                                                <th className="p-3 border-b border-r border-slate-200 text-right font-bold text-slate-700">Diff</th>
-                                                <th className="p-3 border-b border-slate-200 font-bold text-slate-700">Status</th>
+                                <table className="w-full text-left border-collapse text-xs">
+                                    <thead className="bg-slate-200 sticky top-0">
+                                        <tr>
+                                            <th className="p-2 border">GSTIN</th>
+                                            <th className="p-2 border">Name</th>
+                                            <th className="p-2 border">Invoice</th>
+                                            <th className="p-2 border">Date (PR)</th>
+                                            <th className="p-2 border text-right">PR Taxable</th>
+                                            <th className="p-2 border text-right">2A Taxable</th>
+                                            <th className="p-2 border text-right">Diff</th>
+                                            <th className="p-2 border">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {displayedRecoData.map((row, idx) => (
+                                            <tr key={idx} className="hover:bg-slate-50">
+                                                <td className="p-2 border">{row.gstin}</td>
+                                                <td className="p-2 border truncate max-w-[200px]">{row.name}</td>
+                                                <td className="p-2 border">{row.pr?.invNo || row.gstr?.invNo}</td>
+                                                <td className="p-2 border">{formatDate(row.pr?.date)}</td>
+                                                <td className="p-2 border text-right">{formatAmt(row.pr?.taxable)}</td>
+                                                <td className="p-2 border text-right">{formatAmt(row.gstr?.taxable)}</td>
+                                                <td className="p-2 border text-right font-bold">{formatAmt(row.totalDiff)}</td>
+                                                <td className="p-2 border">{row.status}</td>
                                             </tr>
-                                        </thead>
-                                        <tbody className="divide-y divide-slate-100">
-                                            {displayedRecoData.map((row, idx) => (
-                                                <tr key={idx} className="hover:bg-slate-50 transition-colors">
-                                                    <td className="p-3 border-r border-slate-100 font-mono text-slate-500">{row.gstin}</td>
-                                                    <td className="p-3 border-r border-slate-100 truncate max-w-[200px] font-medium text-slate-800">{row.name}</td>
-                                                    <td className="p-3 border-r border-slate-100 font-semibold">{row.pr?.invNo || row.gstr?.invNo}</td>
-                                                    <td className="p-3 border-r border-slate-100 text-slate-600">{formatDate(row.pr?.date)}</td>
-                                                    <td className="p-3 border-r border-slate-100 text-right font-medium text-slate-700">{formatAmt(row.pr?.taxable)}</td>
-                                                    <td className="p-3 border-r border-slate-100 text-right font-medium text-slate-700">{formatAmt(row.gstr?.taxable)}</td>
-                                                    <td className={`p-3 border-r border-slate-100 text-right font-bold ${Math.abs(row.totalDiff) > TOLERANCE ? 'text-rose-600' : 'text-emerald-600'}`}>{formatAmt(row.totalDiff)}</td>
-                                                    <td className="p-3">
-                                                        <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${row.status === 'Matched' ? 'bg-emerald-100/50 text-emerald-700' : 'bg-rose-100/50 text-rose-700'}`}>
-                                                            {row.status}
-                                                        </span>
-                                                    </td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
+                                        ))}
+                                    </tbody>
+                                </table>
                             </div>
                         )}
 
