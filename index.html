@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Reconciliation Pro</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React and ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel for in-browser JSX compilation -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo, useEffect } = React;
+
+        // --- Inline Icon Components (Replacing lucide-react) ---
+        const FileText = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>;
+        const Table = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/><line x1="15" y1="9" x2="15" y2="21"/></svg>;
+        const LayoutDashboard = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>;
+        const AlertTriangle = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>;
+        const Sparkles = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>;
+        const Search = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>;
+        const Download = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>;
+        const Trash2 = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>;
+        const XCircle = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>;
+        const Loader2 = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>;
+        const CheckCircle2 = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>;
+        const AlertCircle = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>;
+        const FileX2 = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"/><polyline points="14 2 14 8 20 8"/><path d="m3 12.5 5 5"/><path d="m8 12.5-5 5"/></svg>;
+        const Lock = ({ className }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>;
+
+        // --- Main App Component ---
+        function App() {
+            // App Security State - Welcome Screen Ke Liye
+            const [isAuthenticated, setIsAuthenticated] = useState(false);
+            const [pinInput, setPinInput] = useState('');
+            const [pinError, setPinError] = useState(false);
+
+            // Application states - Data paste aur files ke liye
+            const [prDataText, setPrDataText] = useState('');
+            const [gstrDataText, setGstrDataText] = useState('');
+            
+            const [recoResults, setRecoResults] = useState(null);
+            const [activeTab, setActiveTab] = useState('input');
+            const [errorMsg, setErrorMsg] = useState('');
+            const [isProcessing, setIsProcessing] = useState(false);
+            
+            // Drill Down search aur filter states
+            const [selectedDrillDownSupplier, setSelectedDrillDownSupplier] = useState(null);
+            const [searchGst, setSearchGst] = useState('');
+            const [searchName, setSearchName] = useState('');
+            const [drillDownFilter, setDrillDownFilter] = useState('All Mismatches');
+
+            const [processStats, setProcessStats] = useState({ prRows: 0, gstrRows: 0 });
+
+            const TOLERANCE = 1.00;
+            const DISPLAY_LIMIT = 1000;
+            const CORRECT_PIN = "0001";
+
+            // PIN Submit handle karne ka function
+            const handlePinSubmit = (e) => {
+                e.preventDefault();
+                if (pinInput === CORRECT_PIN) {
+                    setIsAuthenticated(true);
+                    setPinError(false);
+                } else {
+                    setPinError(true);
+                    setPinInput('');
+                }
+            };
+
+            // Sabhi fields ko reset karne ka function
+            const handleClearData = () => {
+                setPrDataText('');
+                setGstrDataText('');
+                setRecoResults(null);
+                setSelectedDrillDownSupplier(null);
+                setProcessStats({ prRows: 0, gstrRows: 0 });
+                setSearchGst('');
+                setSearchName('');
+                setDrillDownFilter('All Mismatches');
+                setErrorMsg('');
+                setActiveTab('input');
+            };
+
+            // Invoice cleaner logic - VBA Macro ke logic ko replicate karta hai
+            const cleanInvoiceNo = (inv) => {
+                if (!inv) return '';
+                const original = String(inv).trim().toUpperCase();
+                if (original.length > 15) return original;
+                let cleaned = original.replace(/[A-Z.,/_\'\\ ()-]/gi, '');
+                if (/^\d+$/.test(cleaned)) return parseInt(cleaned, 10).toString();
+                return cleaned;
+            };
+
+            // Number parser function jo formatting ko handle karta hai
+            const parseNum = (val) => {
+                if (!val) return 0;
+                let s = String(val).replace(/[^\d.\-()]/g, '').trim();
+                if (s.startsWith('(') && s.endsWith(')')) s = '-' + s.slice(1, -1);
+                else if (s.endsWith('-')) s = '-' + s.slice(0, -1);
+                const n = parseFloat(s);
+                return isNaN(n) ? 0 : n;
+            };
+
+            // Fast Parser engine - Variable issues ko fix kiya gaya hai
+            const fastParseCSV = (text) => {
+                const rows = [];
+                let colsArr = [];
+                let curCell = '';
+                let isQuote = false;
+                const len = text.length;
+                
+                const chunk = text.substring(0, 1000);
+                const delimiter = (chunk.indexOf('\t') > -1) ? '\t' : ',';
+
+                for (let i = 0; i < len; i++) {
+                    const char = text[i];
+                    if (char === '"') {
+                        isQuote = !isQuote;
+                    } else if (char === delimiter && !isQuote) {
+                        colsArr.push(curCell.trim());
+                        curCell = '';
+                    } else if (char === '\n' && !isQuote) {
+                        colsArr.push(curCell.trim());
+                        if (colsArr.some(c => c !== '')) rows.push(colsArr);
+                        colsArr = [];
+                        curCell = '';
+                    } else if (char === '\n' && isQuote) {
+                        curCell += ' ';
+                    } else if (char !== '\r') {
+                        curCell += char;
+                    }
+                }
+                if (curCell || colsArr.length > 0) {
+                    colsArr.push(curCell.trim());
+                    if (colsArr.some(c => c !== '')) rows.push(colsArr);
+                }
+                return rows;
+            };
+
+            // Data processing logic jo rows ko mapping karti hai
+            const processDataMap = (text, isPR) => {
+                const parsedRows = fastParseCSV(text);
+                const parsedMap = new Map();
+                let validRowCount = 0;
+                
+                if (parsedRows.length === 0) return { parsedMap, validRowCount };
+
+                let headerIdx = -1;
+                let headers = [];
+                for (let i = 0; i < Math.min(30, parsedRows.length); i++) {
+                    if (parsedRows[i].some(c => String(c).toLowerCase().includes('gstin'))) {
+                        headerIdx = i;
+                        headers = parsedRows[i].map(h => String(h).toLowerCase().trim());
+                        break;
+                    }
+                }
+
+                const colMap = { docType: -1, gstin: -1, name: -1, invNo: -1, date: -1, taxable: -1, igst: -1, cgst: -1, sgst: -1, cess: -1, rate: -1 };
+
+                if (headerIdx === -1) {
+                    const firstCols = parsedRows[0];
+                    if (isPR && firstCols.length >= 10) {
+                        Object.assign(colMap, { docType: 0, gstin: 1, name: 2, invNo: 3, date: 4, taxable: 5, igst: 6, cgst: 7, sgst: 8, cess: 9 });
+                    } else if (!isPR && firstCols.length >= 14) {
+                        Object.assign(colMap, { gstin: 0, name: 1, invNo: 2, docType: 15, date: 4, rate: 8, taxable: 9, igst: 10, cgst: 11, sgst: 12, cess: 13 });
+                    }
+                } else {
+                    let docIdx = headers.findIndex(h => h === 'document type');
+                    if (docIdx === -1) docIdx = headers.findIndex(h => h.includes('document type') || h.includes('invoice type'));
+                    
+                    Object.assign(colMap, {
+                        docType: docIdx,
+                        gstin: headers.findIndex(h => h.includes('gstin')),
+                        name: headers.findIndex(h => h.includes('name of supplier') || h.includes('trade/legal name') || h === 'supplier'),
+                        invNo: headers.findIndex(h => h.includes('invoice/note number') || (h.includes('invoice') && h.includes('number'))),
+                        date: headers.findIndex(h => h.includes('invoice/note date') || h.includes('invoice date')),
+                        taxable: headers.findIndex(h => h.includes('taxable value') && !h.includes('total')),
+                        igst: headers.findIndex(h => h.includes('integrated tax')),
+                        cgst: headers.findIndex(h => h.includes('central tax')),
+                        sgst: headers.findIndex(h => h.includes('state/ut tax')),
+                        cess: headers.findIndex(h => h.includes('cess') && !h.includes('process')),
+                        rate: headers.findIndex(h => h === 'rate (%)' || h.includes('rate')),
+                    });
+                }
+
+                const startIdx = headerIdx === -1 ? 0 : headerIdx + 1;
+
+                for (let i = startIdx; i < parsedRows.length; i++) {
+                    const cols = parsedRows[i];
+                    if (cols.length === 0 || (cols.length === 1 && cols[0] === '')) continue;
+                    
+                    if (!isPR && colMap.rate !== -1) {
+                        const rateStr = cols[colMap.rate] ? String(cols[colMap.rate]).trim() : '';
+                        if (rateStr === '') continue;
+                    }
+
+                    let gstin = colMap.gstin !== -1 && cols[colMap.gstin] ? String(cols[colMap.gstin]).trim().toUpperCase() : '(blank)';
+                    let rawInvNo = colMap.invNo !== -1 && cols[colMap.invNo] ? String(cols[colMap.invNo]).trim() : '';
+                    let cleanInv = cleanInvoiceNo(rawInvNo) || '(blank)';
+                    
+                    const taxable = parseNum(cols[colMap.taxable]);
+                    const igst = parseNum(cols[colMap.igst]);
+                    const cgst = parseNum(cols[colMap.cgst]);
+                    const sgst = parseNum(cols[colMap.sgst]);
+                    const cess = parseNum(cols[colMap.cess]);
+
+                    if (gstin === '(blank)' && cleanInv === '(blank)' && taxable === 0 && igst === 0 && cgst === 0 && sgst === 0 && cess === 0) continue;
+
+                    validRowCount++;
+
+                    const docType = colMap.docType !== -1 && cols[colMap.docType] ? String(cols[colMap.docType]).trim() : 'Invoice';
+                    const name = colMap.name !== -1 && cols[colMap.name] ? String(cols[colMap.name]).trim() : '';
+                    const date = colMap.date !== -1 && cols[colMap.date] ? String(cols[colMap.date]).trim() : '';
+
+                    const key = `${gstin}-${cleanInv}`;
+                    
+                    if (parsedMap.has(key)) {
+                        const existing = parsedMap.get(key);
+                        existing.taxable += taxable;
+                        existing.igst += igst;
+                        existing.cgst += cgst;
+                        existing.sgst += sgst;
+                        existing.cess += cess;
+                        if (!existing.docType || existing.docType === '(blank)') existing.docType = docType;
+                        if (!existing.date) existing.date = date;
+                    } else {
+                        parsedMap.set(key, { gstin, name, invNo: rawInvNo, cleanInv, date, docType, taxable, igst, cgst, sgst, cess });
+                    }
+                }
+                return { parsedMap, validRowCount };
+            };
+
+            const startReconciliation = () => {
+                setIsProcessing(true);
+                setErrorMsg('');
+                setSearchGst('');
+                setSearchName('');
+                
+                setTimeout(() => {
+                    try {
+                        if (!prDataText.trim() || !gstrDataText.trim()) {
+                            throw new Error('Please paste data in both fields to proceed.');
+                        }
+
+                        const { parsedMap: prMap, validRowCount: prValidCount } = processDataMap(prDataText, true);
+                        const { parsedMap: gstrMap, validRowCount: gstrValidCount } = processDataMap(gstrDataText, false);
+                        
+                        if (prMap.size === 0 && gstrMap.size === 0) {
+                            throw new Error('No valid records parsed. Please verify your column headers.');
+                        }
+
+                        setProcessStats({ prRows: prValidCount, gstrRows: gstrValidCount });
+
+                        const results = [];
+                        const supplierDict = new Map();
+
+                        prMap.forEach((item) => { if (item.name && item.gstin !== '(blank)') supplierDict.set(item.gstin, item.name); });
+                        gstrMap.forEach((item) => { if (item.name && item.gstin !== '(blank)' && !supplierDict.has(item.gstin)) supplierDict.set(item.gstin, item.name); });
+
+                        prMap.forEach((prItem, key) => {
+                            const normalizedName = supplierDict.get(prItem.gstin) || prItem.name;
+
+                            if (gstrMap.has(key)) {
+                                const gstrItem = gstrMap.get(key);
+                                const totalDiffRaw = (prItem.taxable + prItem.igst + prItem.cgst + prItem.sgst + prItem.cess) - (gstrItem.taxable + gstrItem.igst + gstrItem.cgst + gstrItem.sgst + gstrItem.cess);
+                                const totalDiff = Math.round(totalDiffRaw * 100) / 100;
+
+                                let status = '';
+                                if (totalDiff === 0) status = 'Matched';
+                                else if (totalDiff > TOLERANCE || totalDiff < -TOLERANCE) status = 'Difference';
+                                else status = 'Minor Difference';
+
+                                results.push({
+                                    key, docType: prItem.docType === '(blank)' ? gstrItem.docType : prItem.docType,
+                                    gstin: prItem.gstin, name: normalizedName,
+                                    pr: prItem, gstr: gstrItem,
+                                    diffTaxable: prItem.taxable - gstrItem.taxable, totalDiff, status
+                                });
+                                gstrMap.delete(key);
+                            } else {
+                                results.push({
+                                    key, docType: prItem.docType === '(blank)' ? '' : prItem.docType,
+                                    gstin: prItem.gstin, name: normalizedName,
+                                    pr: prItem, gstr: null,
+                                    totalDiff: prItem.taxable + prItem.igst + prItem.cgst + prItem.sgst + prItem.cess, status: 'Document not available on Govt Portal'
+                                });
+                            }
+                        });
+
+                        gstrMap.forEach((gstrItem, key) => {
+                            const normalizedName = supplierDict.get(gstrItem.gstin) || gstrItem.name;
+                            results.push({
+                                key, docType: gstrItem.docType === '(blank)' ? 'Invoice' : gstrItem.docType,
+                                gstin: gstrItem.gstin, name: normalizedName,
+                                pr: null, gstr: gstrItem,
+                                totalDiff: -(gstrItem.taxable + gstrItem.igst + gstrItem.cgst + gstrItem.sgst + gstrItem.cess), status: 'Document not available in our records'
+                            });
+                        });
+
+                        setRecoResults({ data: results, suppliers: Array.from(supplierDict.entries()).map(([gstin, name]) => ({ gstin, name })) });
+                        setActiveTab('drilldown');
+
+                    } catch (err) {
+                        setErrorMsg(err.message);
+                    } finally {
+                        setIsProcessing(false);
+                    }
+                }, 100);
+            };
+
+            const formatAmt = (num) => {
+                if (num === null || num === undefined || isNaN(num)) return '';
+                return Number(num).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            };
+
+            const formatDate = (val) => {
+                if (!val) return '';
+                if (!isNaN(val) && Number(val) > 30000) {
+                    const date = new Date((val - 25569) * 86400 * 1000);
+                    return date.toLocaleDateString('en-GB');
+                }
+                return val;
+            };
+
+            // Summaries calculation logic
+            const summaryStats = useMemo(() => {
+                if (!recoResults) return null;
+                const stats = {
+                    'Matched': { prTaxable: 0, gstrTaxable: 0, count: 0 },
+                    'Difference': { prTaxable: 0, gstrTaxable: 0, count: 0 },
+                    'Minor Difference': { prTaxable: 0, gstrTaxable: 0, count: 0 },
+                    'Document not available in our records': { prTaxable: 0, gstrTaxable: 0, count: 0 },
+                    'Document not available on Govt Portal': { prTaxable: 0, gstrTaxable: 0, count: 0 },
+                };
+                recoResults.data.forEach(row => {
+                    const s = stats[row.status];
+                    if (s) {
+                        s.prTaxable += (row.pr?.taxable || 0); s.gstrTaxable += (row.gstr?.taxable || 0);
+                        s.count += 1;
+                    }
+                });
+                return stats;
+            }, [recoResults]);
+
+            const supplierStats = useMemo(() => {
+                if (!recoResults) return [];
+                const supMap = new Map();
+                const sortedSuppliers = [...recoResults.suppliers].sort((a, b) => String(a.gstin).localeCompare(String(b.gstin)));
+                sortedSuppliers.forEach(s => {
+                    supMap.set(s.gstin, {
+                        name: s.name,
+                        cases: { 'Matched': 0, 'Difference': 0, 'Minor Difference': 0, 'Document not available in our records': 0, 'Document not available on Govt Portal': 0 },
+                        totalDiffVal: 0
+                    });
+                });
+                recoResults.data.forEach(row => {
+                    const s = supMap.get(row.gstin);
+                    if (s) {
+                        s.cases[row.status] += 1;
+                        s.totalDiffVal += Math.abs(row.totalDiff);
+                    }
+                });
+                return Array.from(supMap.entries()).map(([gstin, data]) => ({ gstin, ...data })).sort((a, b) => b.totalDiffVal - a.totalDiffVal);
+            }, [recoResults]);
+
+            const filteredSuppliersForDrillDown = useMemo(() => {
+                return supplierStats.filter(s => {
+                    const matchGst = searchGst === '' || s.gstin.includes(searchGst.toUpperCase());
+                    const matchName = searchName === '' || (s.name && s.name.toUpperCase().includes(searchName.toUpperCase()));
+                    let matchStatus = true;
+                    if (drillDownFilter === 'All Mismatches') {
+                        const totalMis = s.cases['Difference'] + s.cases['Minor Difference'] + s.cases['Document not available in our records'] + s.cases['Document not available on Govt Portal'];
+                        matchStatus = totalMis > 0;
+                    } else if (drillDownFilter !== 'All') {
+                        matchStatus = s.cases[drillDownFilter] > 0;
+                    }
+                    return matchGst && matchName && matchStatus;
+                });
+            }, [supplierStats, searchGst, searchName, drillDownFilter]);
+
+            const filteredDrillDownData = useMemo(() => {
+                if (!recoResults) return [];
+                return recoResults.data.filter(inv => {
+                    if (selectedDrillDownSupplier && inv.gstin !== selectedDrillDownSupplier) return false;
+                    if (!selectedDrillDownSupplier) {
+                        const matchGst = searchGst === '' || inv.gstin.includes(searchGst.toUpperCase());
+                        const matchName = searchName === '' || (inv.name && inv.name.toUpperCase().includes(searchName.toUpperCase()));
+                        if (!matchGst || !matchName) return false;
+                    }
+                    if (drillDownFilter === 'All Mismatches' && inv.status === 'Matched') return false;
+                    if (drillDownFilter !== 'All' && drillDownFilter !== 'All Mismatches' && inv.status !== drillDownFilter) return false;
+                    return true;
+                });
+            }, [recoResults, selectedDrillDownSupplier, drillDownFilter, searchGst, searchName]);
+
+            // Naya Summary Logic Drill Down ke liye
+            const drillDownSummaryStats = useMemo(() => {
+                const summary = { matched: 0, minor: 0, major: 0, missPR: 0, missPortal: 0, total: 0 };
+                filteredDrillDownData.forEach(inv => {
+                    summary.total++;
+                    if (inv.status === 'Matched') summary.matched++;
+                    else if (inv.status === 'Minor Difference') summary.minor++;
+                    else if (inv.status === 'Difference') summary.major++;
+                    else if (inv.status === 'Document not available in our records') summary.missPR++;
+                    else if (inv.status === 'Document not available on Govt Portal') summary.missPortal++;
+                });
+                return summary;
+            }, [filteredDrillDownData]);
+
+            // Add missing variable for the "Raw Data" tab limit
+            const displayedRecoData = useMemo(() => {
+                if (!recoResults) return [];
+                return recoResults.data.slice(0, DISPLAY_LIMIT);
+            }, [recoResults, DISPLAY_LIMIT]);
+
+            const statuses = ['Matched', 'Difference', 'Minor Difference', 'Document not available in our records', 'Document not available on Govt Portal'];
+
+            // CSV Exports logic
+            const escapeCSV = (val) => {
+                if (val === null || val === undefined) return '""';
+                const str = String(val);
+                return `"${str.replace(/"/g, '""')}"`;
+            };
+
+            const downloadCSV = (csvContent, fileName) => {
+                const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            };
+
+            const exportRawReco = () => {
+                let csv = "Type,GSTIN,Name,Inv (PR),Inv (2A),Date (PR),Date (2A),Taxable (PR),Taxable (2A),Diff,Status\n";
+                recoResults.data.forEach(r => {
+                    csv += `${escapeCSV(r.docType)},${escapeCSV(r.gstin)},${escapeCSV(r.name)},${escapeCSV(r.pr?.invNo)},${escapeCSV(r.gstr?.invNo)},${escapeCSV(formatDate(r.pr?.date))},${escapeCSV(r.gstr?.date)},${r.pr?.taxable || 0},${r.gstr?.taxable || 0},${r.totalDiff},${escapeCSV(r.status)}\n`;
+                });
+                downloadCSV(csv, "Full_Reco_Report.csv");
+            };
+
+            const exportSummary = () => {
+                let csv = "Particulars,PR Taxable,2A Taxable,Diff Taxable,Cases\n";
+                statuses.forEach(status => {
+                    const s = summaryStats[status];
+                    csv += `${escapeCSV(status)},${s.prTaxable},${s.gstrTaxable},${s.prTaxable - s.gstrTaxable},${s.count}\n`;
+                });
+                downloadCSV(csv, "Reco_Summary.csv");
+            };
+
+            const exportDrillDownReport = () => {
+                let csv = "GSTIN,Name,Invoice No,PR Date,PR Taxable,2A Date,2A Taxable,Difference,Status\n";
+                filteredDrillDownData.forEach(inv => {
+                    const invNum = inv.pr?.invNo || inv.gstr?.invNo || '';
+                    csv += `${escapeCSV(inv.gstin)},${escapeCSV(inv.name)},${escapeCSV(invNum)},${escapeCSV(formatDate(inv.pr?.date))},${inv.pr?.taxable || 0},${escapeCSV(inv.gstr?.date)},${inv.gstr?.taxable || 0},${inv.totalDiff},${escapeCSV(inv.status)}\n`;
+                });
+                downloadCSV(csv, `Filtered_Report_${drillDownFilter}.csv`);
+            };
+
+            const displayedDrillDownData = filteredDrillDownData.slice(0, DISPLAY_LIMIT);
+
+            // Conditional Rendering: Modern & Professional Welcome Screen
+            if (!isAuthenticated) {
+                return (
+                    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 font-sans text-slate-800 relative overflow-hidden">
+                        
+                        {/* Background glowing effects */}
+                        <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-indigo-600 rounded-full mix-blend-screen filter blur-[128px] opacity-40 animate-blob"></div>
+                        <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-purple-600 rounded-full mix-blend-screen filter blur-[128px] opacity-40 animate-blob animation-delay-2000"></div>
+                        <div className="absolute top-[40%] left-[60%] w-72 h-72 bg-emerald-600 rounded-full mix-blend-screen filter blur-[128px] opacity-30 animate-blob animation-delay-4000"></div>
+
+                        <div className="bg-slate-900/60 backdrop-blur-xl border border-slate-700/50 rounded-3xl shadow-2xl w-full max-w-lg p-10 transform transition-all text-center relative z-10">
+                            
+                            <div className="w-16 h-16 bg-indigo-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-indigo-500/20 shadow-inner">
+                                <Lock className="w-8 h-8 text-indigo-400" />
+                            </div>
+                            
+                            <h1 className="text-3xl font-extrabold text-white mb-3 tracking-tight">GST Reconciliation Pro</h1>
+                            <p className="text-slate-400 mb-8 font-medium text-sm">
+                                Match your ledgers. Maintain your sanity. <br/>
+                                <span className="text-xs opacity-70 block mt-2">Enter your secure PIN to access the engine.</span>
+                            </p>
+
+                            <form onSubmit={handlePinSubmit}>
+                                <div className="flex justify-center mb-6">
+                                    <input
+                                        type="password"
+                                        maxLength="4"
+                                        value={pinInput}
+                                        onChange={(e) => {
+                                            setPinInput(e.target.value.replace(/\D/g, ''));
+                                            setPinError(false);
+                                        }}
+                                        placeholder="••••"
+                                        className="w-48 text-center text-5xl tracking-[0.5em] font-bold border-b-2 border-slate-600 focus:border-indigo-400 outline-none pb-2 bg-transparent text-white transition-colors placeholder:text-slate-700 placeholder:tracking-[0.2em]"
+                                        autoFocus
+                                    />
+                                </div>
+                                
+                                <div className="h-6 mb-4">
+                                    {pinError && (
+                                        <div className="flex items-center justify-center text-red-400 text-sm font-semibold animate-pulse">
+                                            <AlertTriangle className="w-4 h-4 mr-1" /> Nice try. Incorrect PIN.
+                                        </div>
+                                    )}
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-4 px-4 rounded-xl shadow-[0_0_15px_rgba(79,70,229,0.5)] transition-all transform hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center mt-2 text-sm uppercase tracking-wide border border-indigo-400/30"
+                                >
+                                    <Sparkles className="w-4 h-4 mr-2" />
+                                    Decrypt & Enter
+                                </button>
+                            </form>
+                            
+                            <div className="mt-8 pt-6 border-t border-slate-800 text-[10px] text-slate-500 uppercase tracking-widest font-semibold flex flex-col items-center gap-1.5">
+                                <span>Secured by Advanced Reconciliation Engine</span>
+                                <span className="text-indigo-400 font-bold normal-case tracking-wide text-[11px]">Developed by Ambuj Garg</span>
+                            </div>
+                        </div>
+
+                        <style>
+                            {`
+                            @keyframes blob {
+                                0% { transform: translate(0px, 0px) scale(1); }
+                                33% { transform: translate(30px, -50px) scale(1.1); }
+                                66% { transform: translate(-20px, 20px) scale(0.9); }
+                                100% { transform: translate(0px, 0px) scale(1); }
+                            }
+                            .animate-blob {
+                                animation: blob 7s infinite;
+                            }
+                            .animation-delay-2000 {
+                                animation-delay: 2s;
+                            }
+                            .animation-delay-4000 {
+                                animation-delay: 4s;
+                            }
+                            `}
+                        </style>
+                    </div>
+                );
+            }
+
+            // Main Application Return
+            return (
+                <div className="min-h-screen bg-slate-50 font-sans text-slate-800 animate-fade-in">
+                    <div className="bg-indigo-900 text-white shadow-md border-b border-indigo-800">
+                        <div className="max-w-[98%] mx-auto px-4 py-4 flex justify-between items-center">
+                            <div className="flex items-center space-x-3">
+                                <div className="p-2 bg-indigo-800 rounded-lg">
+                                    <FileText className="w-6 h-6 text-indigo-300" />
+                                </div>
+                                <div>
+                                    <h1 className="text-xl font-bold tracking-tight">GST Reconciliation Pro</h1>
+                                    <p className="text-indigo-300 text-xs font-medium mt-0.5">
+                                        Dynamic Drilling & Error Tracking 
+                                        <span className="text-indigo-400/50 mx-2">|</span> 
+                                        <span className="text-indigo-200 tracking-wide">Developed by Ambuj Garg</span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div className="flex gap-3">
+                                {recoResults && (
+                                    <button onClick={handleClearData} className="flex items-center bg-rose-500 hover:bg-rose-600 text-white px-4 py-2 rounded-lg font-bold shadow-sm transition-colors text-xs tracking-wide">
+                                        <Trash2 className="w-4 h-4 mr-2" /> Reset Data
+                                    </button>
+                                )}
+                                <button onClick={() => setIsAuthenticated(false)} className="flex items-center bg-slate-800 hover:bg-slate-950 border border-slate-700 text-slate-300 hover:text-white px-4 py-2 rounded-lg font-bold shadow-sm transition-all text-xs tracking-wide">
+                                    <Lock className="w-4 h-4 mr-2" /> Lock App
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="w-full px-4 md:px-6 py-6 max-w-[100%] mx-auto">
+                        
+                        <div className="flex flex-wrap gap-2 bg-slate-200/70 p-1.5 rounded-xl mb-6 w-full max-w-5xl border border-slate-200">
+                            <button onClick={() => setActiveTab('input')} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all flex items-center justify-center ${activeTab === 'input' ? 'bg-white shadow-sm text-indigo-700 ring-1 ring-slate-200' : 'text-slate-600 hover:bg-slate-300/50'}`}>
+                                Paste Data
+                            </button>
+                            <button onClick={() => setActiveTab('drilldown')} disabled={!recoResults} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all flex items-center justify-center ${activeTab === 'drilldown' ? 'bg-white shadow-sm text-indigo-700 ring-1 ring-slate-200' : 'text-slate-600 hover:bg-slate-300/50 disabled:opacity-40 disabled:hover:bg-transparent'}`}>
+                                <Search className="w-4 h-4 mr-2" /> Drill Down 
+                            </button>
+                            <button onClick={() => setActiveTab('summary')} disabled={!recoResults} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all flex items-center justify-center ${activeTab === 'summary' ? 'bg-white shadow-sm text-indigo-700 ring-1 ring-slate-200' : 'text-slate-600 hover:bg-slate-300/50 disabled:opacity-40 disabled:hover:bg-transparent'}`}>
+                                <LayoutDashboard className="w-4 h-4 mr-2" /> Summary
+                            </button>
+                            <button onClick={() => setActiveTab('reco')} disabled={!recoResults} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all flex items-center justify-center ${activeTab === 'reco' ? 'bg-white shadow-sm text-indigo-700 ring-1 ring-slate-200' : 'text-slate-600 hover:bg-slate-300/50 disabled:opacity-40 disabled:hover:bg-transparent'}`}>
+                                <Table className="w-4 h-4 mr-2" /> Raw Data
+                            </button>
+                        </div>
+
+                        {activeTab === 'input' && (
+                            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 max-w-7xl mx-auto">
+                                {errorMsg && (
+                                    <div className="mb-6 p-4 bg-orange-50 text-orange-800 border border-orange-200 rounded-xl flex items-center font-semibold text-sm">
+                                        <AlertTriangle className="w-5 h-5 mr-3 flex-shrink-0" /> {errorMsg}
+                                    </div>
+                                )}
+                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/50">
+                                        <label className="block text-sm font-bold text-slate-800 mb-3">1. As per Our Records (Books)</label>
+                                        <textarea
+                                            className="w-full h-[400px] p-4 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none font-mono text-xs whitespace-pre overflow-auto bg-white shadow-inner"
+                                            placeholder="Paste columns: Doc Type, GSTIN, Name, Invoice No, Date, Taxable..."
+                                            value={prDataText}
+                                            onChange={(e) => setPrDataText(e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/50">
+                                        <label className="block text-sm font-bold text-slate-800 mb-3">2. From Govt Portal (2A/2B)</label>
+                                        <textarea
+                                            className="w-full h-[400px] p-4 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none font-mono text-xs whitespace-pre overflow-auto bg-white shadow-inner"
+                                            placeholder="Paste GSTR portal download columns here..."
+                                            value={gstrDataText}
+                                            onChange={(e) => setGstrDataText(e.target.value)}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="mt-8 flex justify-center">
+                                    <button onClick={startReconciliation} disabled={isProcessing} className="inline-flex items-center px-8 py-3 bg-indigo-900 hover:bg-indigo-800 text-white font-bold rounded-xl shadow-lg transition-all transform hover:-translate-y-1 disabled:opacity-70 disabled:hover:translate-y-0 text-sm tracking-wide">
+                                        {isProcessing ? <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> Processing Data...</> : <><Sparkles className="w-5 h-5 mr-2" /> Start Reconciliation</>}
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'drilldown' && recoResults && (
+                            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 h-[85vh] flex flex-col overflow-hidden">
+                                
+                                <div className="bg-slate-50 border-b border-slate-200 p-4 flex flex-col md:flex-row gap-4 items-center justify-between z-20">
+                                    <div className="flex flex-col sm:flex-row gap-4 flex-1 w-full max-w-4xl">
+                                        <div className="flex-1">
+                                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 block">GSTIN Filter</label>
+                                            <input
+                                                list="gstin-options"
+                                                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow bg-white"
+                                                placeholder="Type GSTIN..."
+                                                value={searchGst}
+                                                onChange={(e) => {
+                                                    const val = e.target.value;
+                                                    setSearchGst(val);
+                                                    const match = supplierStats.find(s => s.gstin === val);
+                                                    if (match) setSearchName(match.name);
+                                                }}
+                                            />
+                                            <datalist id="gstin-options">
+                                                {supplierStats.map(s => <option key={s.gstin} value={s.gstin} />)}
+                                            </datalist>
+                                        </div>
+                                        
+                                        <div className="flex-1">
+                                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 block">Party Name Filter</label>
+                                            <input
+                                                list="name-options"
+                                                className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow bg-white"
+                                                placeholder="Type Name..."
+                                                value={searchName}
+                                                onChange={(e) => {
+                                                    const val = e.target.value;
+                                                    setSearchName(val);
+                                                    const match = supplierStats.find(s => s.name === val);
+                                                    if (match) setSearchGst(match.gstin);
+                                                }}
+                                            />
+                                            <datalist id="name-options">
+                                                {supplierStats.map(s => <option key={s.gstin} value={s.name} />)}
+                                            </datalist>
+                                        </div>
+
+                                        <div className="flex-1">
+                                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 block">Master Status Filter</label>
+                                            <select
+                                                value={drillDownFilter}
+                                                onChange={(e) => { setDrillDownFilter(e.target.value); setSelectedDrillDownSupplier(null); }}
+                                                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow bg-white font-semibold text-slate-700"
+                                            >
+                                                <option value="All">All Records</option>
+                                                <option value="All Mismatches">All Mismatches (Issues)</option>
+                                                <option value="Matched">Perfect Matches</option>
+                                                <option value="Difference">Major Difference</option>
+                                                <option value="Minor Difference">Minor Difference</option>
+                                                <option value="Document not available in our records">Missing in PR (Books)</option>
+                                                <option value="Document not available on Govt Portal">Missing on Portal (2A/2B)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex gap-2 items-end">
+                                        <button onClick={() => { setSearchGst(''); setSearchName(''); setDrillDownFilter('All Mismatches'); setSelectedDrillDownSupplier(null); }} className="text-xs font-bold text-slate-600 bg-white border border-slate-300 px-4 py-2 rounded-lg shadow-sm hover:bg-slate-50 transition-colors">
+                                            <XCircle className="w-3 h-3 inline mr-1" /> Clear
+                                        </button>
+                                        <button onClick={exportDrillDownReport} className="text-xs font-bold text-white bg-indigo-900 border border-indigo-800 px-4 py-2 rounded-lg shadow-sm hover:bg-indigo-800 transition-colors">
+                                            <Download className="w-3 h-3 inline mr-1" /> Export View
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-1 overflow-hidden">
+                                    <div className="w-1/3 border-r border-slate-200 flex flex-col bg-slate-50/50">
+                                        <div className="p-3 bg-white text-slate-800 font-bold text-xs uppercase tracking-wider border-b border-slate-200">Filtered Parties</div>
+                                        <div className="overflow-y-auto flex-1 p-3 space-y-2">
+                                            <div onClick={() => setSelectedDrillDownSupplier(null)} className={`p-3 rounded-xl border cursor-pointer text-center font-bold text-xs transition-all ${!selectedDrillDownSupplier ? 'bg-indigo-900 text-white shadow-md border-indigo-800' : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-300'}`}>
+                                                VIEW COMBINED RECORDS
+                                            </div>
+                                            {filteredSuppliersForDrillDown.map((sup, idx) => (
+                                                <div key={idx} onClick={() => setSelectedDrillDownSupplier(sup.gstin)} className={`p-3 rounded-xl border cursor-pointer transition-all ${selectedDrillDownSupplier === sup.gstin ? 'ring-2 ring-indigo-500 bg-white shadow-sm border-transparent' : 'bg-white border-slate-200 hover:border-indigo-300 hover:shadow-sm'}`}>
+                                                    <div className="font-mono text-xs font-bold text-slate-800">{sup.gstin}</div>
+                                                    <div className="text-[11px] text-slate-500 truncate mt-0.5">{sup.name}</div>
+                                                    <div className="flex justify-between text-[10px] font-bold mt-2 pt-2 border-t border-slate-100">
+                                                        <span className="text-rose-500 bg-rose-50 px-1.5 py-0.5 rounded">Errors: {sup.cases['Difference'] + sup.cases['Document not available in our records'] + sup.cases['Document not available on Govt Portal']}</span>
+                                                        <span className="text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">Diff: ₹{formatAmt(sup.totalDiffVal)}</span>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div className="w-2/3 flex flex-col bg-white">
+                                        {/* DYNAMIC SUMMARY BOX */}
+                                        <div className="p-3.5 bg-slate-900 text-white flex flex-wrap gap-5 items-center justify-around text-xs font-medium tracking-wide">
+                                            <div className="flex items-center gap-1.5"><span className="text-slate-400">TOTAL:</span> <span className="font-bold">{drillDownSummaryStats.total}</span></div>
+                                            <div className="flex items-center gap-1.5 text-emerald-400"><CheckCircle2 className="w-3.5 h-3.5" /> <span className="text-slate-300 text-[10px] uppercase">Matched:</span> <span className="font-bold">{drillDownSummaryStats.matched}</span></div>
+                                            <div className="flex items-center gap-1.5 text-amber-400"><AlertCircle className="w-3.5 h-3.5" /> <span className="text-slate-300 text-[10px] uppercase">Minor:</span> <span className="font-bold">{drillDownSummaryStats.minor}</span></div>
+                                            <div className="flex items-center gap-1.5 text-orange-400"><AlertCircle className="w-3.5 h-3.5" /> <span className="text-slate-300 text-[10px] uppercase">Major:</span> <span className="font-bold">{drillDownSummaryStats.major}</span></div>
+                                            <div className="flex items-center gap-1.5 text-rose-400"><FileX2 className="w-3.5 h-3.5" /> <span className="text-slate-300 text-[10px] uppercase">Missing:</span> <span className="font-bold">{drillDownSummaryStats.missPR + drillDownSummaryStats.missPortal}</span></div>
+                                        </div>
+
+                                        <div className="flex-1 overflow-auto bg-slate-50/30">
+                                            <table className="w-full text-left border-collapse text-xs">
+                                                <thead className="bg-white sticky top-0 shadow-sm z-10">
+                                                    <tr>
+                                                        <th className="p-3 border-b border-r border-slate-200 font-bold text-slate-700">GSTIN</th>
+                                                        <th className="p-3 border-b border-r border-slate-200 font-bold text-slate-700">Invoice No</th>
+                                                        <th className="p-3 border-b border-r border-slate-200 bg-slate-50 font-bold text-slate-700">PR Taxable</th>
+                                                        <th className="p-3 border-b border-r border-slate-200 bg-slate-50 font-bold text-slate-700">2A Taxable</th>
+                                                        <th className="p-3 border-b border-r border-slate-200 text-right font-bold text-slate-700">Net Diff</th>
+                                                        <th className="p-3 border-b border-slate-200 font-bold text-slate-700">Status Remark</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="divide-y divide-slate-100">
+                                                    {displayedDrillDownData.length === 0 ? (
+                                                        <tr><td colSpan="6" className="p-10 text-center text-slate-500 italic text-sm">No records match your filters.</td></tr>
+                                                    ) : (
+                                                        displayedDrillDownData.map((inv, idx) => (
+                                                            <tr key={idx} className="hover:bg-slate-50/80 bg-white transition-colors">
+                                                                <td className="p-3 border-r border-slate-100 font-mono text-[11px] text-slate-500">{inv.gstin}</td>
+                                                                <td className="p-3 border-r border-slate-100 font-semibold text-slate-800">{inv.pr?.invNo || inv.gstr?.invNo}</td>
+                                                                <td className="p-3 border-r border-slate-100 text-right text-slate-700 bg-slate-50/30">{formatAmt(inv.pr?.taxable)}</td>
+                                                                <td className="p-3 border-r border-slate-100 text-right text-slate-700 bg-slate-50/30">{formatAmt(inv.gstr?.taxable)}</td>
+                                                                <td className={`p-3 border-r border-slate-100 text-right font-bold ${Math.abs(inv.totalDiff) > TOLERANCE ? 'text-rose-600' : 'text-emerald-600'}`}>{formatAmt(inv.totalDiff)}</td>
+                                                                <td className="p-3">
+                                                                    <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${inv.status === 'Matched' ? 'bg-emerald-100/50 text-emerald-700 border border-emerald-200' : 'bg-rose-100/50 text-rose-700 border border-rose-200'}`}>
+                                                                        {inv.status}
+                                                                    </span>
+                                                                </td>
+                                                            </tr>
+                                                        ))
+                                                    )}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'summary' && recoResults && (
+                            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 flex flex-col h-[85vh] overflow-auto">
+                                <div className="flex justify-between items-center mb-8 pb-4 border-b border-slate-200">
+                                    <h2 className="text-2xl font-bold text-slate-800 tracking-tight">Final Reconciliation Summary</h2>
+                                    <button onClick={exportSummary} className="bg-indigo-900 text-white px-5 py-2.5 rounded-lg font-bold shadow-sm hover:bg-indigo-800 transition-colors text-sm flex items-center">
+                                        <Download className="w-4 h-4 mr-2"/> Download CSV
+                                    </button>
+                                </div>
+                                <div className="rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                                    <table className="w-full text-right border-collapse text-sm">
+                                        <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
+                                            <tr>
+                                                <th className="p-4 text-left font-bold tracking-wide">Particulars</th>
+                                                <th className="p-4 font-bold tracking-wide">PR Taxable</th>
+                                                <th className="p-4 font-bold tracking-wide">2A Taxable</th>
+                                                <th className="p-4 font-bold tracking-wide">Difference</th>
+                                                <th className="p-4 font-bold tracking-wide">Total Cases</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-slate-100">
+                                            {statuses.map(status => (
+                                                <tr key={status} className="hover:bg-slate-50/50 transition-colors">
+                                                    <td className="p-4 text-left font-semibold text-slate-800">{status}</td>
+                                                    <td className="p-4 text-slate-600 font-medium">{formatAmt(summaryStats[status].prTaxable)}</td>
+                                                    <td className="p-4 text-slate-600 font-medium">{formatAmt(summaryStats[status].gstrTaxable)}</td>
+                                                    <td className={`p-4 font-bold ${Math.abs(summaryStats[status].prTaxable - summaryStats[status].gstrTaxable) > 1 ? 'text-rose-600' : 'text-slate-800'}`}>{formatAmt(summaryStats[status].prTaxable - summaryStats[status].gstrTaxable)}</td>
+                                                    <td className="p-4 text-slate-800 font-bold">{summaryStats[status].count}</td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'reco' && recoResults && (
+                            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col h-[85vh] overflow-hidden">
+                                 <div className="p-5 bg-slate-50 border-b border-slate-200 flex justify-between items-center z-10">
+                                    <h2 className="text-lg font-bold text-slate-800">Detailed Report (First {DISPLAY_LIMIT} rows)</h2>
+                                    <button onClick={exportRawReco} className="bg-emerald-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-emerald-500 shadow-sm transition-colors text-sm flex items-center">
+                                        <Download className="w-4 h-4 mr-2"/> Download All Records
+                                    </button>
+                                </div>
+                                <div className="flex-1 overflow-auto">
+                                    <table className="w-full text-left border-collapse text-xs">
+                                        <thead className="bg-white sticky top-0 shadow-sm z-10">
+                                            <tr>
+                                                <th className="p-3 border-b border-r border-slate-200 font-bold text-slate-700">GSTIN</th>
+                                                <th className="p-3 border-b border-r border-slate-200 font-bold text-slate-700">Name</th>
+                                                <th className="p-3 border-b border-r border-slate-200 font-bold text-slate-700">Invoice</th>
+                                                <th className="p-3 border-b border-r border-slate-200 font-bold text-slate-700">Date (PR)</th>
+                                                <th className="p-3 border-b border-r border-slate-200 text-right font-bold text-slate-700">PR Taxable</th>
+                                                <th className="p-3 border-b border-r border-slate-200 text-right font-bold text-slate-700">2A Taxable</th>
+                                                <th className="p-3 border-b border-r border-slate-200 text-right font-bold text-slate-700">Diff</th>
+                                                <th className="p-3 border-b border-slate-200 font-bold text-slate-700">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-slate-100">
+                                            {displayedRecoData.map((row, idx) => (
+                                                <tr key={idx} className="hover:bg-slate-50 transition-colors">
+                                                    <td className="p-3 border-r border-slate-100 font-mono text-slate-500">{row.gstin}</td>
+                                                    <td className="p-3 border-r border-slate-100 truncate max-w-[200px] font-medium text-slate-800">{row.name}</td>
+                                                    <td className="p-3 border-r border-slate-100 font-semibold">{row.pr?.invNo || row.gstr?.invNo}</td>
+                                                    <td className="p-3 border-r border-slate-100 text-slate-600">{formatDate(row.pr?.date)}</td>
+                                                    <td className="p-3 border-r border-slate-100 text-right font-medium text-slate-700">{formatAmt(row.pr?.taxable)}</td>
+                                                    <td className="p-3 border-r border-slate-100 text-right font-medium text-slate-700">{formatAmt(row.gstr?.taxable)}</td>
+                                                    <td className={`p-3 border-r border-slate-100 text-right font-bold ${Math.abs(row.totalDiff) > TOLERANCE ? 'text-rose-600' : 'text-emerald-600'}`}>{formatAmt(row.totalDiff)}</td>
+                                                    <td className="p-3">
+                                                        <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${row.status === 'Matched' ? 'bg-emerald-100/50 text-emerald-700' : 'bg-rose-100/50 text-rose-700'}`}>
+                                                            {row.status}
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        )}
+
+                    </div>
+                    
+                    <style>
+                        {`
+                        @keyframes fadeIn {
+                            from { opacity: 0; transform: translateY(10px); }
+                            to { opacity: 1; transform: translateY(0); }
+                        }
+                        .animate-fade-in {
+                            animation: fadeIn 0.4s ease-out forwards;
+                        }
+                        `}
+                    </style>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
